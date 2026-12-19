@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/YanxinNet/uView#readme",
   "dependencies": {
-    "vue-i18n": "^8.20.0",
+    "vue-i18n": "^11.4.22",
 	"anve-upload-upyun": "^1.0.8"
   }
 }
