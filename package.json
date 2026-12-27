@@ -10,15 +10,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YanxinNet/uView.git"
+    "url": "git+https://github.com/umicro/uView.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/YanxinNet/uView/issues"
+    "url": "https://github.com/umicro/uView/issues"
   },
-  "homepage": "https://github.com/YanxinNet/uView#readme",
+  "homepage": "https://github.com/umicro/uView#readme",
   "dependencies": {
     "vue-i18n": "^8.20.0",
 	"anve-upload-upyun": "^1.0.8"
