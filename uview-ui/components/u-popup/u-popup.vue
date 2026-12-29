@@ -2,7 +2,7 @@
 	<view v-if="visibleSync" :style="[customStyle, {
 		zIndex: uZindex - 1
 	}]" class="u-drawer" hover-stop-propagation>
-		<u-mask :duration="duration" :custom-style="maskCustomStyle" :maskClickAble="maskCloseAble" :z-index="uZindex - 2" :show="showDrawer && mask" @click="maskClick"></u-mask>
+		<u-mask :duration="duration" :custom-style="maskCustomStyle" :maskClickAble="maskCloseAble" :z-index="maskZIndex" :show="showDrawer && mask" @click="maskClick"></u-mask>
 		<view
 			class="u-drawer-content"
 			@tap="modeCenterClose(mode)"
@@ -262,7 +262,18 @@ export default {
 		},
 		// 计算整理后的z-index值
 		uZindex() {
-			return this.zIndex ? this.zIndex : this.$u.zIndex.popup;
+			if (!this.zIndex) {
+				return this.$u.zIndex.popup;
+			}
+			const zIndex = Number(this.zIndex);
+			// 如果转换失败（NaN），使用默认值
+			return isNaN(zIndex) ? this.$u.zIndex.popup : zIndex;
+		},
+		// 计算遮罩层的z-index值，确保始终比内容层低，且基于内容层的zIndex计算
+		maskZIndex() {
+			const contentZIndex = this.uZindex;
+			// 确保遮罩层比内容层至少低2，但至少为1
+			return Math.max(1, contentZIndex - 2);
 		}
 	},
 	watch: {
