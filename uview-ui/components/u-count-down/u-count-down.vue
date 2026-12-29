@@ -1,6 +1,6 @@
 <template>
 	<view class="u-countdown">
-		<view class="u-countdown-item" :style="[itemStyle]" v-if="showDays && (hideZeroDay || (!hideZeroDay && d != '00'))">
+		<view class="u-countdown-item" :style="[itemStyle]" v-if="showDays && (!hideZeroDay || d != '00')">
 			<view class="u-countdown-time" :style="[letterStyle]">
 				{{ d }}
 			</view>
@@ -8,7 +8,7 @@
 		<view
 			class="u-countdown-colon"
 			:style="{fontSize: separatorSize + 'rpx', color: separatorColor, paddingBottom: separator == 'colon' ? '4rpx' : 0}"
-			v-if="showDays && (hideZeroDay || (!hideZeroDay && d != '00'))"
+			v-if="showDays && (!hideZeroDay || d != '00')"
 		>
 			{{ separator == 'colon' ? ':' : '天' }}
 		</view>
@@ -157,15 +157,17 @@ export default {
 		// 当"天"的部分为0时，不显示
 		hideZeroDay: {
 			type: Boolean,
-			default: false
+			default: true
 		}
 	},
 	watch: {
 		// 监听时间戳的变化
-		timestamp(newVal, oldVal) {
-			// 如果倒计时间发生变化，清除定时器，重新开始倒计时
-			this.clearTimer();
-			this.start();
+		timestamp() {
+			if (this.autoplay) {
+				this.start();
+			} else {
+				this.clearTimer();
+			}
 		}
 	},
 	data() {
